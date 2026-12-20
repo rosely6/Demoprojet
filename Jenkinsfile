@@ -71,7 +71,7 @@ pipeline {
         stage('7 - Publication dans Nexus') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'Nexus-creds',
+                    credentialsId: 'nexus-creds',
                     usernameVariable: 'NEXUS_USER',
                     passwordVariable: 'NEXUS_PASS'
                 )]) {
