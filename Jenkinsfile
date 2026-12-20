@@ -28,7 +28,10 @@ pipeline {
 
         stage('3 - Tests Laravel') {
             steps {
-                sh 'php artisan test'
+                sh '''
+                    export APP_KEY="base64:$(php -r "echo base64_encode(random_bytes(32));")"
+                    php artisan test
+                '''
             }
         }
 
