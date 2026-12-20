@@ -62,8 +62,8 @@ pipeline {
                         --exclude=.git \
                         --exclude=node_modules \
                         --exclude=.env \
-                        --exclude=Demoprojet.tar.gz \
-                        -czf Demoprojet.tar.gz .
+                        --exclude=.scannerwork \
+                        -czf /tmp/Demoprojet-${BUILD_NUMBER}.tar.gz .
                 '''
             }
         }
@@ -78,7 +78,7 @@ pipeline {
                     sh '''
                         curl --fail --show-error \
                             --user "$NEXUS_USER:$NEXUS_PASS" \
-                            --upload-file Demoprojet.tar.gz \
+                            --upload-file "/tmp/Demoprojet-${BUILD_NUMBER}.tar.gz" \
                             "$NEXUS_URL/Demoprojet-${BUILD_NUMBER}.tar.gz"
                     '''
                 }
@@ -96,4 +96,3 @@ pipeline {
         }
     }
 }
-
